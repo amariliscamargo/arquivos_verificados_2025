@@ -1,0 +1,189 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+require(APPPATH.'libraries/REST_Controller.php');
+
+class Profiler extends REST_Controller {
+
+	public function __construct()
+	{
+		parent::__construct();
+		$this->load->model('Profiler_model');
+		
+
+		$this->token_data = get_token_data();
+	} 
+
+	//recebe dados de um teste profiler e salva o resultado na base do token correspondente
+	public function index_post()
+	{		
+		$request = $this->post();
+
+		$tipo_relatorio = $this->post("tipo_relatorio") ? $this->post("tipo_relatorio") : 1; //1- normal; 2- extendido
+
+		$result_test = test_result($request);		
+		//verificar se marcou 5 opcoes de cada etapa
+
+		//salvar dados do resultado e logs
+		$profiler_id = $this->Profiler_model->save_test($result_test, $tipo_relatorio, $request, $this->token_data->idclifor, $this->token_data->user_id, self::pdf_result($result_test, $tipo_relatorio));
+
+		if($profiler_id !== FALSE){
+		
+			//opcao de devolver o PDF e consumir 1 credito	
+			if($this->post("devolver_resultado") == 1 &&
+				$this->Profiler_model->desbloquear_teste($profiler_id, $this->token_data->user_id, $tipo_relatorio) ){
+
+				$this->set_response([
+					'status'  => TRUE,
+					'message' => "Teste salvo com id $profiler_id. 1 crédito foi gasto.",
+					'profiler_id' => $profiler_id,
+					'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
+				], REST_Controller::HTTP_OK);
+				return TRUE;
+			}		
+			else{
+				$this->set_response([
+					'status'  => TRUE,
+					'message' => "Teste salvo com id $profiler_id. O teste encontra-se bloqueado. Desbloqueie o teste para ter acesso ao resultado.",
+					'profiler_id' => $profiler_id,
+				], REST_Controller::HTTP_OK);
+				return TRUE;
+			}
+			
+		}
+		
+		$this->set_response([
+				'status'  => FALSE,
+				'message' => NULL,
+				'error' => "Falha ao tentar salvar profiler. Motivos: - servidor instável, tente novamente; - JSON com formato inválido;"
+		], REST_Controller::HTTP_OK);
+	}
+
+	public function index_get($profiler_id)
+	{
+		
+		$this->set_response([
+			'status'  => TRUE,
+			'message' => "Consulta realizada com sucesso",
+			'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
+		], REST_Controller::HTTP_OK);
+		return TRUE;	
+	}
+
+	public function create_token_get()
+	{
+		$token = create_token(array(
+			"name" => "jack",
+			"id" => 1,
+			"email" => "jack@solides.com.br",
+			"idclifor" => 20146
+		));
+
+		$this->set_response([
+					'status'  => TRUE,
+					'message' => $token,
+			], REST_Controller::HTTP_OK);
+	}
+
+	public function unblock_post()
+	{
+		
+		if( $this->Profiler_model->desbloquear_teste( $this->post("profiler_id"), $this->token_data->user_id, $this->Profiler_model->get_tipo_profiler($this->post("profiler_id")) )) {
+
+			$this->set_response([
+				'status'  => TRUE,
+				'message' => "Teste desbloqueado. 1 crédito foi gasto.",
+				'profiler_id' => $this->post("profiler_id"),
+				'pdf' => $this->Profiler_model->get_pdf($this->post("profiler_id"), $this->token_data->user_id),
+			], REST_Controller::HTTP_OK);
+			return TRUE;
+		}	
+
+		$this->set_response([
+				'status'  => FALSE,
+				'message' => NULL,
+				'error' => "Falha ao tentar desbloquear um teste profiler. Possíveis motivos: 
+					- profiler_id incorreto;
+					- Seu usuário não tem permissão para executar essa ação;
+					- Teste já estava desbloqueado;"
+		], REST_Controller::HTTP_OK);
+
+	}
+
+
+
+
+
+
+
+
+	private function pdf_result($dados, $tipo_relatorio)
+	{
+		// MONTA IMAGENS DOS GRAFICOS PARA O PDF
+		$coordenadas[0] = array($dados['d1pi'], $dados['d2pi'], $dados['d3pi'], $dados['d4pi']);
+		$coordenadas[1] = array($dados['d5'], $dados['d6'], $dados['d7'], $dados['d8']);
+		$coordenadas[2] = array($dados['d9'], $dados['d10'], $dados['d11'], $dados['d12']);
+		file_put_contents("./assets/images/temp/perfil_isolado.png", get_chart_image(get_chart_options("perfil_isolado", $coordenadas)));
+
+		$coordenadas[0] = array($dados['g1_d1'], $dados['g1_d2'], $dados['g1_d3'], $dados['g1_d4']);
+		$coordenadas[1] = array($dados['g1_d5'], $dados['g1_d6'], $dados['g1_d7'], $dados['g1_d8']);
+		file_put_contents("./assets/images/temp/estilo_lideranca.png", get_chart_image(get_chart_options("estilo_lideranca", $coordenadas)));
+
+		$coordenadas[0] = array($dados['g3_d1'], $dados['g3_d2'], $dados['g3_d3'], $dados['g3_d4']);
+		file_put_contents("./assets/images/temp/lideranca_atual.png", get_chart_image(get_chart_options("lideranca_atual", $coordenadas)));
+
+		$coordenadas[0] = array($dados['agressividade'], $dados['se_desenvolve_pelo_relacionamento'], $dados['facilidade_em_lidar_com_mudancas'], $dados['extroversao'], $dados['dominancia'], $dados['se_desenvolve_pelo_trabalho'], $dados['formalidade'], $dados['condescendencia'], $dados['concentracao'], $dados['aptidao_para_habilidades_tecnicas'], $dados['exatidao'], $dados['detalhismo'], $dados['hab_artistica'], $dados['paciencia'], $dados['empatia'], $dados['sociabilidade'], $dados['entusiasmo'], $dados['capacidade_de_sonhar'], $dados['automotivacao'], $dados['multi_tarefas'], $dados['independencia']);
+		file_put_contents("./assets/images/temp/competencias.png", get_chart_image(get_chart_options("competencias", $coordenadas)));
+				
+		$this->load->library('mpdf60/mpdf');
+		$this->mpdf = new mPDF('',    // mode - default ''
+
+		 '',    // format - A4, for example, default ''
+
+		 0,     // font size - default 0
+
+		 '',    // default font family
+
+		 15,    // margin_left
+
+		 15,    // margin right
+
+		 27,     // margin top
+
+		 30,    // margin bottom
+
+		 10,     // margin header
+
+		 9,     // margin footer
+		 'P');  // L - landscape, P - portrait); 
+		$this->mpdf->SetDisplayMode('fullpage');	
+
+		if($tipo_relatorio == 2){
+			//Relatorio Extendido APPEND
+			$this->mpdf->SetImportUse(); 
+
+			$path_pdf_append = APPPATH. "third_party/profilers/append_extendido.pdf";
+			$this->mpdf->SetImportUse();
+			$pagecount = $this->mpdf->SetSourceFile($path_pdf_append);
+			for ($i=1; $i<=($pagecount); $i++) {
+			    $this->mpdf->AddPage();
+			    $import_page = $this->mpdf->ImportPage($i);
+			    $this->mpdf->UseTemplate($import_page);
+			}
+			$html = $this->load->view('profiler/relatorio_extendido_view', $dados, TRUE);
+		}
+		elseif($tipo_relatorio == 1){
+			$html = $this->load->view('profiler/relatorio_view', $dados, TRUE);
+		}
+
+		$this->mpdf->WriteHTML($html);
+
+		// //escreve em arquivo
+		// $filename = APPPATH. "third_party/profilers/" .$this->token_data->user_id ."_".strtotime("now").".pdf";
+		// $this->mpdf->Output($filename, 'F');
+		// //return $filename;
+
+		return $this->mpdf->Output("", "S");
+		
+		
+	}
+}
