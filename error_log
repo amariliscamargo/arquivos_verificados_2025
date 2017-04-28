@@ -1,0 +1,6 @@
+[28-Apr-2017 10:32:48 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13
+[28-Apr-2017 10:32:58 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13
+[28-Apr-2017 10:33:51 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13
+[28-Apr-2017 10:35:45 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13
+[28-Apr-2017 10:36:59 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13
+[28-Apr-2017 10:37:13 America/Sao_Paulo] PHP Fatal error:  Call to a member function num_rows() on boolean in /home/solides/api.solides.com/application/models/User_model.php on line 13

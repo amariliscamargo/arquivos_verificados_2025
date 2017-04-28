@@ -8,6 +8,7 @@ class User_model extends CI_Model {
 	}
 
 	public function check_token($token){
+	    echo $token;exit;
 		$exists = $this->db->get_where("users", array("token" => $token, "active" => 1));
 
 		return ($exists->num_rows() > 0);
