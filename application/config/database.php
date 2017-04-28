@@ -33,10 +33,10 @@ $db['default'] = array(
 
 $db['producao'] = array(
 	'dsn'	=> '',
-	'hostname' => '127.0.0.1',
-	'username' => 'solidesa_rh',
-	'password' => 'S@vaSolides15',
-	'database' => 'solidesadm2_relatorios_venda',
+	'hostname' => 'api.solides.com',
+	'username' => 'solides_profiler_api_user',
+	'password' => 'P0w3r@P1Pr0f1l3R$$$2017',
+	'database' => 'solides_profiler_api',
 	'dbdriver' => 'mysqli',
 	'dbprefix' => '',
 	'pconnect' => FALSE,
