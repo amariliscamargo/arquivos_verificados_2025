@@ -37,4 +37,5 @@ class Cron extends CI_Controller {
 
 		$this->load->view('profiler/relatorio', $request);
 	}
+
 }

@@ -35,7 +35,7 @@ class Profiler extends REST_Controller {
 
 				$this->set_response([
 					'status'  => TRUE,
-					'message' => "Teste salvo com id $profiler_id. 1 crédito foi gasto.",
+					'message' => "Teste salvo com id $profiler_id.",
 					'profiler_id' => $profiler_id,
 					'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
 				], REST_Controller::HTTP_OK);
@@ -117,7 +117,7 @@ class Profiler extends REST_Controller {
 
 			$this->set_response([
 				'status'  => TRUE,
-				'message' => "Teste desbloqueado. 1 crédito foi gasto.",
+				'message' => "Teste desbloqueado.",
 				'profiler_id' => $this->post("profiler_id"),
 				'pdf' => $this->Profiler_model->get_pdf($this->post("profiler_id"), $this->token_data->user_id),
 			], REST_Controller::HTTP_OK);
