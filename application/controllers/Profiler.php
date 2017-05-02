@@ -16,6 +16,7 @@ class Profiler extends REST_Controller {
 	//recebe dados de um teste profiler e salva o resultado na base do token correspondente
 	public function index_post()
 	{		
+		set_time_limit(0);
 		$request = $this->post();
 
 		$tipo_relatorio = $this->post("tipo_relatorio") ? $this->post("tipo_relatorio") : 1; //1- normal; 2- extendido
@@ -58,6 +59,31 @@ class Profiler extends REST_Controller {
 		], REST_Controller::HTTP_OK);
 	}
 
+	/**
+	 * @api {get} /user/:id Request User information
+	 * @apiName GetUser
+	 * @apiGroup User
+	 *
+	 * @apiParam {Number} id Users unique ID.
+	 *
+	 * @apiSuccess {String} firstname Firstname of the User.
+	 * @apiSuccess {String} lastname  Lastname of the User.
+	 *
+	 * @apiSuccessExample Success-Response:
+	 *     HTTP/1.1 200 OK
+	 *     {
+	 *       "firstname": "John",
+	 *       "lastname": "Doe"
+	 *     }
+	 *
+	 * @apiError UserNotFound The id of the User was not found.
+	 *
+	 * @apiErrorExample Error-Response:
+	 *     HTTP/1.1 404 Not Found
+	 *     {
+	 *       "error": "UserNotFound"
+	 *     }
+	 */
 	public function index_get($profiler_id)
 	{
 		

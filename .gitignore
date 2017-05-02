@@ -1,6 +1,9 @@
 .DS_Store
 
 application/cache/*
+assets/images/temp/*
+application/libraries/mpdf60/tmp/*
+
 !application/cache/index.html
 !application/cache/.htaccess
 
