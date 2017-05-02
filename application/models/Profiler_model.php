@@ -124,7 +124,7 @@ class Profiler_model extends CI_Model {
 
 	public function desbloquear_teste($profiler_id, $user_id, $tipo_teste)
 	{
-		$qtde_creditos_debitados = ($tipo_teste == 1) ? 1 : 2;
+		$qtde_creditos_debitados = ($tipo_teste == 2) ? 2 : 1;
 		$log_tipo_id = ($tipo_teste == 1) ? 1 : 3;
 
 		$this->db->join("profilers p", "p.user_id = u.user_id");
