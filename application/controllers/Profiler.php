@@ -47,6 +47,7 @@ class Profiler extends REST_Controller {
 					'status'  => TRUE,
 					'message' => "Teste salvo com id $profiler_id. O teste encontra-se bloqueado. Desbloqueie o teste para ter acesso ao resultado.",
 					'profiler_id' => $profiler_id,
+					'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id)
 				], REST_Controller::HTTP_OK);
 				return TRUE;
 			}
