@@ -30,13 +30,14 @@ class Profiler extends REST_Controller {
 		if($profiler_id !== FALSE){
 		
 			//opcao de devolver o PDF e consumir 1 credito	
-			if($this->post("devolver_resultado") == 1 &&
+			if((int)$this->post("devolver_resultado") == 1 &&
 				$this->Profiler_model->desbloquear_teste($profiler_id, $this->token_data->user_id, $tipo_relatorio) ){
 
 				$this->set_response([
 					'status'  => TRUE,
 					'message' => "Teste salvo com id $profiler_id.",
 					'profiler_id' => $profiler_id,
+					'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id),
 					'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
 				], REST_Controller::HTTP_OK);
 				return TRUE;
@@ -98,10 +99,10 @@ class Profiler extends REST_Controller {
 	public function create_token_get()
 	{
 		$token = create_token(array(
-			"name" => "jack",
-			"id" => 1,
-			"email" => "jack@solides.com.br",
-			"idclifor" => 20146
+			"name" => "Marketing Solides",
+			"id" => 5,
+			"email" => "marketing@solides.com.br",
+			"idclifor" => 20819
 		));
 
 		$this->set_response([

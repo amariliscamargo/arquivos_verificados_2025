@@ -225,6 +225,13 @@ class Profiler_model extends CI_Model {
 	{
 		return $this->db->get_where("profilers", array("profiler_id" => $profiler_id))->row_array()['tipo'];
 	}
+
+	public function get_perfil_geral($profiler_id)
+	{
+		$json = $this->db->get_where("profilers", array("profiler_id" => $profiler_id))->row_array()['api_result'];
+
+		return json_decode($json, 1)['perfil'];
+	}
 	
 }
 
