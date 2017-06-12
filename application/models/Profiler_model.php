@@ -157,6 +157,11 @@ class Profiler_model extends CI_Model {
 			);
 
 			if($this->solides_master_db->affected_rows() > 0){
+				new_log($log_tipo_id, $user_id, $qtde_creditos_debitados);
+				$this->db->update("profilers",
+					array("blocked" => 0),
+					array("profiler_id" => $profiler_id)
+				);		
 			// tirar 1 crédito
 				$this->solides_master_db->query("
 					UPDATE PCREDITO SET
@@ -182,14 +187,7 @@ class Profiler_model extends CI_Model {
 							"QTDE" => -$qtde_creditos_debitados,
 							"TIPOMOV" => "CONSUMO VIA API",
 						)
-					);
-
-					$this->db->update("profilers",
-						array("blocked" => 0),
-						array("profiler_id" => $profiler_id)
-					);
-
-					new_log($log_tipo_id, $user_id, $qtde_creditos_debitados);
+					);							
 
 					return TRUE;
 				}
