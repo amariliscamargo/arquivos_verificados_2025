@@ -47,7 +47,7 @@ class Profiler extends REST_Controller {
 					'status'  => TRUE,
 					'message' => "Teste salvo com id $profiler_id. O teste encontra-se bloqueado. Desbloqueie o teste para ter acesso ao resultado.",
 					'profiler_id' => $profiler_id,
-					'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id)
+					//'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id)
 				], REST_Controller::HTTP_OK);
 				return TRUE;
 			}
@@ -57,7 +57,7 @@ class Profiler extends REST_Controller {
 		$this->set_response([
 				'status'  => FALSE,
 				'message' => NULL,
-				'error' => "Falha ao tentar salvar profiler. Motivos: - servidor instável, tente novamente; - JSON com formato inválido;"
+				'error' => "Falha ao tentar salvar profiler. Motivos: - servidor instável, tente novamente; - JSON com formato inválido; - Cliente não cadastrado no CRM Solides como assinante;"
 		], REST_Controller::HTTP_OK);
 	}
 
@@ -100,10 +100,10 @@ class Profiler extends REST_Controller {
 	public function create_token_get()
 	{
 		$token = create_token(array(
-			"name" => "Marketing Solides",
-			"id" => 5,
-			"email" => "marketing@solides.com.br",
-			"idclifor" => 20819
+			"name" => "Meu Biz",
+			"id" => 6,
+			"email" => "gustavo@meubiz.com.br",
+			"idclifor" => 20848
 		));
 
 		$this->set_response([
