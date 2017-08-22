@@ -88,11 +88,12 @@ class Profiler extends REST_Controller {
 	 */
 	public function index_get($profiler_id)
 	{
-		
+		$dados_profiler = $this->Profiler_model->get_api_result($profiler_id);
 		$this->set_response([
 			'status'  => TRUE,
 			'message' => "Consulta realizada com sucesso",
 			'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
+			'perfil' => $dados_profiler['perfil'],
 		], REST_Controller::HTTP_OK);
 		return TRUE;	
 	}
@@ -117,10 +118,12 @@ class Profiler extends REST_Controller {
 		
 		if( $this->Profiler_model->desbloquear_teste( $this->post("profiler_id"), $this->token_data->user_id, $this->Profiler_model->get_tipo_profiler($this->post("profiler_id")) )) {
 
+			$dados_profiler = $this->Profiler_model->get_api_result($profiler_id);
 			$this->set_response([
 				'status'  => TRUE,
 				'message' => "Teste desbloqueado.",
 				'profiler_id' => $this->post("profiler_id"),
+				'perfil' => $dados_profiler['perfil'],
 				'pdf' => $this->Profiler_model->get_pdf($this->post("profiler_id"), $this->token_data->user_id),
 			], REST_Controller::HTTP_OK);
 			return TRUE;
