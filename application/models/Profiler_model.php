@@ -217,6 +217,9 @@ class Profiler_model extends CI_Model {
 		$dados = json_decode($profiler['api_result'], 1);
 		$dados['data'] = $profiler['created_at'];
 
+		if($profiler['blocked'] == 1){
+			$dados['perfil'] = "Bloqueado";
+		}
 		return $dados;
 	}
 
