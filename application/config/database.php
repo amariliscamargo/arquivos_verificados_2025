@@ -55,10 +55,10 @@ $db['producao'] = array(
 
 $db['solides_master_db'] = array(
 			'dsn'	=> '',
-			'hostname' => 'solides.adm.br',
-			'username' => 'solidesa_rh',
+			'hostname' => '181.224.154.74',
+			'username' => 'aless608_crm',
 			'password' => 'S@vaSolides15',
-			'database' => 'solidesa_rh__master',
+			'database' => 'aless608_crm',
 			'dbdriver' => 'mysqli',
 			'dbprefix' => '',
 			'pconnect' => FALSE,
