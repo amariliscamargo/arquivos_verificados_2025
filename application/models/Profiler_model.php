@@ -132,8 +132,6 @@ class Profiler_model extends CI_Model {
 		$this->db->where("p.user_id", $user_id);
 		$query = $this->db->get("users u");
 
-		echo $this->db->last_query();exit;
-
 		if($query->num_rows() > 0){
 			$dados = $query->row_array();
 
@@ -147,7 +145,6 @@ class Profiler_model extends CI_Model {
 					return FALSE;
 				}
 			}
-
 			//desbloquear
 			$this->solides_master_db->update("PPERFIL",
 				array("BLOQUEADO" => 0),

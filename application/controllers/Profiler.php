@@ -96,7 +96,7 @@ class Profiler extends REST_Controller {
 		
 		if( $this->Profiler_model->desbloquear_teste( $this->post("profiler_id"), $this->token_data->user_id, $this->Profiler_model->get_tipo_profiler($this->post("profiler_id")) )) {
 
-			$dados_profiler = $this->Profiler_model->get_api_result($profiler_id);
+			$dados_profiler = $this->Profiler_model->get_api_result($this->post("profiler_id"));
 			$this->set_response([
 				'status'  => TRUE,
 				'message' => "Teste desbloqueado.",
