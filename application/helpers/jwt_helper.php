@@ -44,6 +44,11 @@ function get_token_data()
 	if(array_key_exists('authorization', $header)){
 		$header['Authorization'] = $header['authorization'];
 	}
+	elseif (array_key_exists('REDIRECT_HTTP_AUTHORIZATION', $_SERVER)) {
+		$header['Authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+	}
+
+
 	if(isset($header['Authorization'])){
 		return token_validate( explode(" ", $header['Authorization'])[1] );
 	}
@@ -57,6 +62,9 @@ function get_token()
 	$header = getallheaders();
 	if(isset($header['Authorization'])){
 		return explode(" ", $header['Authorization'])[1];
+	}
+	elseif (array_key_exists('REDIRECT_HTTP_AUTHORIZATION', $_SERVER)) {
+		$header['Authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
 	}
 	else{
 		return FALSE;

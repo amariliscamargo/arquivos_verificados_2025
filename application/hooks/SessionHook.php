@@ -15,8 +15,9 @@ class SessionHook {
 		if(array_key_exists('authorization', $this->header)){
 			$this->header['Authorization'] = $this->header['authorization'];
 		}
-		
-		//print_r($this->header);exit;
+		elseif (array_key_exists('REDIRECT_HTTP_AUTHORIZATION', $_SERVER)) {
+			$this->header['Authorization'] = $_SERVER['REDIRECT_HTTP_AUTHORIZATION'];
+		}
     }
 
 	public function check_login() {		
