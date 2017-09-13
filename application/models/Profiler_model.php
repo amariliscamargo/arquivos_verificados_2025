@@ -11,7 +11,7 @@ class Profiler_model extends CI_Model {
 	public function save_test($result, $tipo_relatorio, $dados, $idclifor, $user_id, $pdf){
 		// verificar se cliente não está cancelado na ASSINATURAS
 		$cliente = $this->solides_master_db->get_where("ASSINATURAS", array("idclifor" => $idclifor));
-		
+
 		if($cliente->num_rows() > 0){
 			$idpass = $this->solides_master_db->query("
 				SELECT max(IDPASS) as IDPASS from PSENDPASS
@@ -131,6 +131,8 @@ class Profiler_model extends CI_Model {
 		$this->db->where("p.profiler_id", $profiler_id);
 		$this->db->where("p.user_id", $user_id);
 		$query = $this->db->get("users u");
+
+		echo $this->db->last_query();exit;
 
 		if($query->num_rows() > 0){
 			$dados = $query->row_array();
