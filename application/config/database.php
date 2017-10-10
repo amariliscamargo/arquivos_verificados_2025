@@ -58,7 +58,7 @@ if(ENVIRONMENT == 'production') {
 		'dsn'	=> '',
 		'hostname' => '181.224.154.74',
 		'username' => 'aless608_crm',
-		'password' => 'S@vaSolides15',
+		'password' => 'N@vaSolides17',
 		'database' => 'aless608_crm',
 		'dbdriver' => 'mysqli',
 		'dbprefix' => '',
