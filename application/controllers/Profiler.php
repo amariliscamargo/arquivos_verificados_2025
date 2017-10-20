@@ -76,13 +76,14 @@ class Profiler extends REST_Controller {
 		return TRUE;	
 	}
 
-	public function create_token_get()
+	public function create_token_post()
 	{
+		
 		$token = create_token(array(
-			"name" => "Fernanda IBMEC",
-			"id" => 7,
-			"email" => "fernandasg@hotmail.com",
-			"idclifor" => 21208
+			"name" => $this->post("nome"),
+			"id" => $this->post("id"),
+			"email" => $this->post("email"),
+			"idclifor" => $this->post("idclifor")
 		));
 
 		$this->set_response([
