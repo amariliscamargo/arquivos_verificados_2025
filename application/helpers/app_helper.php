@@ -95,6 +95,16 @@ function new_log($tipo_id, $user_id, $qtde_creditos = 1)
     ));
 }
 
+function get_capa_relatorio()
+{
+    $CI =& get_instance();
+    $CI->load->database();
+
+    $query = $CI->db->get_where("users", array("user_id" => get_token_data()->user_id));
+
+    return $query->row_array()['capa_relatorio'];
+}
+
 
 
 

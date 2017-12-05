@@ -76,6 +76,18 @@ class Profiler extends REST_Controller {
 		return TRUE;	
 	}
 
+	public function raw_profiler_get($profiler_id)
+	{
+		$dados_profiler = $this->Profiler_model->get_api_result($profiler_id);
+		$this->set_response([
+			'status'  => TRUE,
+			'message' => "Consulta realizada com sucesso",
+			'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id, FALSE),
+			'perfil' => $dados_profiler['perfil'],
+		], REST_Controller::HTTP_OK);
+		return TRUE;	
+	}
+
 	public function create_token_post()
 	{
 		
@@ -120,7 +132,10 @@ class Profiler extends REST_Controller {
 	}
 
 
-
+	public function teste_get()
+	{
+		echo get_capa_relatorio();
+	}
 
 
 
@@ -167,25 +182,34 @@ class Profiler extends REST_Controller {
 		 'P');  // L - landscape, P - portrait); 
 		$this->mpdf->SetDisplayMode('fullpage');	
 
+		// INSERE A CAPA
+		$this->mpdf->SetImportUse();
+		$this->mpdf->SetSourceFile(APPPATH. "third_party/profilers/capas_relatorio/".get_capa_relatorio());		
+	    $this->mpdf->UseTemplate( $this->mpdf->ImportPage(1) );			
+		$this->mpdf->AddPage();
+
 		if($tipo_relatorio == 2){
 			//Relatorio Extendido APPEND
-			$this->mpdf->SetImportUse(); 
-
 			$path_pdf_append = APPPATH. "third_party/profilers/append_extendido.pdf";
-			$this->mpdf->SetImportUse();
+			//$this->mpdf->SetImportUse();
 			$pagecount = $this->mpdf->SetSourceFile($path_pdf_append);
-			for ($i=1; $i<=($pagecount); $i++) {
-			    $this->mpdf->AddPage();
+			for ($i=1; $i<=($pagecount); $i++) {			    
 			    $import_page = $this->mpdf->ImportPage($i);
 			    $this->mpdf->UseTemplate($import_page);
+			    $this->mpdf->AddPage();
 			}
 			$html = $this->load->view('profiler/relatorio_extendido_view', $dados, TRUE);
 		}
-		elseif($tipo_relatorio == 1){
+		elseif($tipo_relatorio == 1){	
+
 			$html = $this->load->view('profiler/relatorio_view', $dados, TRUE);
 		}
 
 		$this->mpdf->WriteHTML($html);
+
+		//$this->mpdf->SetImportUse(); 
+			
+
 
 		// //escreve em arquivo
 		// $filename = APPPATH. "third_party/profilers/" .$this->token_data->user_id ."_".strtotime("now").".pdf";

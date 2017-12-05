@@ -109,12 +109,12 @@ class Profiler_model extends CI_Model {
 		return FALSE;
 	}
 
-	public function get_pdf($profiler_id, $user_id)
+	public function get_pdf($profiler_id, $user_id, $base_64 = TRUE)
 	{
 		$query = $this->db->get_where("profilers", array("profiler_id" => $profiler_id, "blocked" => 0, "user_id" => $user_id));
 
 		if($query->num_rows() > 0){
-			return base64_encode($query->row_array()['pdf']);
+			return base64_encode($query->row_array()['pdf']);			
 		}
 		else{
 			return "Profiler Bloqueado ou Usuário não tem permissão para acessar.";
