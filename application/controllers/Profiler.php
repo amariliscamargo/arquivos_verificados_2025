@@ -134,7 +134,9 @@ class Profiler extends REST_Controller {
 
 	public function teste_get()
 	{
-		echo get_capa_relatorio();
+		
+		$this->load->view('profiler/relatorio_extendido_append_view', $dados);
+		$this->load->view('profiler/relatorio_extendido_view', $dados);
 	}
 
 
@@ -162,25 +164,25 @@ class Profiler extends REST_Controller {
 		$this->load->library('mpdf60/mpdf');
 		$this->mpdf = new mPDF('',    // mode - default ''
 
-		 '',    // format - A4, for example, default ''
+		 'A4',    // format - A4, for example, default ''
 
 		 0,     // font size - default 0
 
 		 '',    // default font family
 
-		 15,    // margin_left
+		 0,    // margin_left
 
-		 15,    // margin right
+		 0,    // margin right
 
-		 27,     // margin top
+		 0,     // margin top
 
-		 30,    // margin bottom
+		 0,    // margin bottom
 
-		 10,     // margin header
+		 0,     // margin header
 
-		 9,     // margin footer
+		 0,     // margin footer
 		 'P');  // L - landscape, P - portrait); 
-		$this->mpdf->SetDisplayMode('fullpage');	
+		$this->mpdf->SetDisplayMode('fullpage');
 
 		// INSERE A CAPA
 		$this->mpdf->SetImportUse();
@@ -198,7 +200,8 @@ class Profiler extends REST_Controller {
 			    $this->mpdf->UseTemplate($import_page);
 			    $this->mpdf->AddPage();
 			}
-			$html = $this->load->view('profiler/relatorio_extendido_view', $dados, TRUE);
+			$html = $this->load->view('profiler/relatorio_extendido_append_view', $dados, TRUE);
+			//$html .= $this->load->view('profiler/relatorio_extendido_view', $dados, TRUE);
 		}
 		elseif($tipo_relatorio == 1){	
 

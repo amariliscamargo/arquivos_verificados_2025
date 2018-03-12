@@ -1,0 +1,515 @@
+.container {width: 2480px !important; margin: 0px !important;}
+.container-b {width: 720px !important; margin: 40px !important;}
+.container-fluid {width: 2480px !important; margin: 0px !important; padding: 0px !important;}
+p{    
+  font-size: 13px !important;
+}
+th, td {    
+    border: 5px solid white;
+}
+
+.faixa-verde {
+    background-color: #4aaa55;
+    margin-top: 120px;
+    padding: 20px;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-weight: 900;
+}
+
+.vazia {
+    height: 131px;
+    margin-bottom: 50px;
+}
+
+.perfil-profissional {
+    
+}
+
+.perfil-comportamental {
+    font-size: 72px;
+}
+
+.house {
+    position: relative;
+    background: url(http://profiler-api/assets/img/header_img.png);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    width: 713px;
+    height: 622px;
+    float: left;
+    bottom: 0;
+    right: 0;
+}
+
+.titulo-branco {
+    text-transform: none !important;
+    color: white;
+}
+
+.nome{
+   position: relative;
+    top: 55px;
+   
+}
+
+.caixa-perfil {
+     height: 120px;
+    /*width: 100px !important;*/
+    margin: 0px 20px 0px 20px;
+    padding: 15px 15px 25px 15px;
+    background-color: dodgerblue;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.caixa-sexo {
+    height: 120px;
+    /*width: 100px !important;*/
+    margin: 0px 20px 0px 20px;
+    padding: 15px 15px 25px 15px;
+    background-color: dodgerblue;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.caixa-nascimento {
+    height: 120px;
+    /*width: 100px !important;*/
+    margin: 0px 20px 0px 20px;
+    padding: 15px 15px 25px 15px;
+    background-color: dodgerblue;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.caixa-contatos {
+    height: 120px;
+    /*width: 100px !important;*/
+    margin: 0px 20px 0px 20px;
+    padding: 15px 15px 25px 15px;
+    background-color: dodgerblue;
+    text-align: center;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.legendas {
+    background-color: white;
+    margin-top: 95px;
+    margin-bottom: 50px;
+    padding: 0px 15px 15px 15px;
+    padding-left: 45px !important;
+    border-style: solid;
+    border-width: 1px;
+    border-color: gray;
+    z-index: 999;
+}
+
+.legendas > li {
+    font-size: 12px;
+}
+
+.legendas-2 {
+    background-color: white;
+    margin-top: 105px;
+    margin-bottom: 50px;
+    padding: 15px;
+    padding-left: 45px !important;
+    /*-webkit-box-shadow: -1px 9px 46px -17px rgba(43, 43, 43, 0.3);
+    -moz-box-shadow: -1px 9px 46px -17px rgba(43, 43, 43, 0.3);
+    box-shadow: 0px 16px 56px 7px rgba(43, 43, 43, 0.3);*/
+    z-index: 999;
+    border-style: solid;
+    border-width: 1px;
+    border-color: gray;
+}
+
+.bolinhas {
+    list-style-type: circle;
+}
+
+.bolinha-vermelha {
+    float: left;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: red;
+    margin-top: 3px;
+    margin-right: 10px;
+}
+
+.bolinha-amarela {
+    float: left;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: orange;
+    margin-top: 3px;
+    margin-right: 10px;
+}
+
+.bolinha-verde {
+    float: left;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: forestgreen;
+    margin-top: 3px;
+    margin-right: 10px;
+}
+
+.bolinha-azul {
+    float: left;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    margin-top: 3px;
+    margin-right: 10px;
+}
+
+.bolinha-vermelha-grande {
+    float: left;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: red;
+    margin-top: 5px;
+    /*margin-right: 10px;*/
+}
+
+.bolinha-amarela-grande {
+    float: left;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: orange;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+.bolinha-verde-grande {
+    float: left;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: forestgreen;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+.bolinha-azul-grande {
+    float: left;
+    width: 25px;
+    height: 25px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    margin-top: 5px;
+    margin-right: 10px;
+}
+
+
+.pontos {
+    margin-top: 13px;
+}
+
+.ponto-forte {
+    float: left;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    margin-top: 3px;
+    margin-right: 10px;
+    padding-bottom: 2px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+}
+
+.ponto-fraco {
+    float: left;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    /*margin-left: -30px;*/
+    margin-top: 13px;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+}
+
+.ponto-exigencia {
+    float: left;
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    margin-left: -30px;
+    margin-top: 13px;
+    margin-right: 10px;
+    text-align: center;
+    font-size: 18px;
+    color: white;
+}
+
+.niveis {
+    margin-top: 100px;
+    margin-bottom: 100px;
+}
+
+.titulo-niveis {
+    padding-top: 7px;
+}
+
+.ponto-forte-grande {
+    float: left;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    margin-top: 3px;
+    margin-right: 10px;
+    padding-top: 7px;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+}
+
+.ponto-fraco-grande {
+    float: left;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    /*margin-left: -30px;*/
+    margin-top: 13px;
+    margin-right: 10px;
+    padding-top: 7px;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+}
+
+.ponto-geral {
+    float: left;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: dodgerblue;
+    /*margin-left: -30px;*/
+    margin-top: 13px;
+    margin-right: 10px;
+    padding-top: 7px;
+    text-align: center;
+    font-size: 24px;
+    color: white;
+}
+
+.caixa-cinza {
+    padding: 20px;
+    margin: 50px 0px 0px 0px;
+    background-color: dimgray;
+    text-align: center;
+}
+
+.perfil-2 {
+    margin-bottom: 25px;
+}
+
+.caixa-perfil-executor {
+    width: 23% !important;
+    margin: 5px 15px 15px 15px;
+    padding: 15px 15px 25px 15px;
+    background-color: #ddd;
+    text-align: left;
+    text-transform: uppercase;
+    color: #212121;
+}
+
+.caixa-perfil-comunicador {
+    width: 23% !important;
+    margin: 0px 15px 15px 0px;
+    padding: 15px 15px 25px 15px;
+    background-color: #ddd;
+    text-align: left;
+    text-transform: uppercase;
+    color: #212121;
+}
+
+.caixa-perfil-planejador {
+    width: 23% !important;
+    margin: 0px 15px 15px 0px;
+    padding: 15px 15px 25px 15px;
+    background-color: #ddd;
+    text-align: left;
+    text-transform: uppercase;
+    color: #212121;
+}
+
+.caixa-perfil-analista {
+    width: 23% !important;
+    margin: 0px 15px 15px 0px;
+    padding: 15px 15px 25px 15px;
+    background-color: #ddd;
+    text-align: left;
+    text-transform: uppercase;
+    color: #212121;
+}
+
+.linha-executor {
+    width: 23% !important;
+    margin-left: 15px;
+    margin-right: 15px;
+    padding: 10px;
+    background-color: red;
+}
+
+.linha-comunicador {
+    width: 23% !important;
+    margin-right: 15px;
+    padding: 10px;
+    background-color: orange;
+}
+
+.linha-planejador {
+    width: 23% !important;
+    margin-right: 15px;
+    padding: 10px;
+    background-color: forestgreen;
+}
+
+.linha-analista {
+    width: 23% !important;
+    margin-right: 15px;
+    padding: 10px;
+    background-color: dodgerblue;
+}
+
+.img-grafico {
+    margin: 10px;
+}
+
+.graficos {
+    height: 130px;
+    width: 250px;
+    /*background-color: #ddd;*/
+}
+
+.box-graficos {
+    text-align: left;
+}
+
+.linha-grafico {
+    margin-bottom: 10px;
+}
+
+.MA {
+    color: red;
+}
+
+.B {
+    color: orange;
+}
+
+.MB {
+    color: forestgreen;
+}
+
+.A {
+    color: dodgerblue;
+}
+
+.sigla-grafico {
+    margin-right: 30px;
+}
+
+.titulo-faixa {
+    margin-left: 50px;
+    font-size: 3em;
+    color: white;
+}
+
+.titulo-laranja {
+    color: orange;
+    text-transform: uppercase;
+}
+
+.titulo-cinza {
+    color: #212121;
+    text-transform: uppercase;
+}
+
+.texto-cinza {
+    color: #212121;
+    text-transform: uppercase;
+    height: 200px;
+}
+
+.titulo-verde {
+    color: #4aaa55;
+}
+
+.indice {
+    margin-top: 50px;
+}
+
+.grafico {
+    margin-top: 30px;
+}
+
+.texto-indices {
+    margin-left: 20px;
+    text-align: left;
+}
+
+.texto-graficos {
+    text-align: left;
+}
+
+.texto-branco {
+    color: #fff;
+}
+
+.ultimo-item {
+    margin-bottom: 50px;
+}
+
+.margem-superior{
+    margin-top: 50px;
+}
+
+.final-pagina {
+    color: #ddd;
+}
+
+.espaco-tabela {
+    padding: 10px;
+}
+
+.coluna{
+    width: 30px;
+    margin: 0px 5px 0px 0px;
+    vertical-align: bottom;
+}
+
+
+
+
+    
+.col-xs-3 {width: 170px; }
+.col-xs-4 {width: 130px; }
+.col-xs-5 {width: 150px; }
+.col-xs-2 {width: 115px; }
+.col-xs-7 {width: 250px; }
+.col-xs-8 {width: 435px; }
+.col-xs-10 {width: 450px; }
+.col-xs-11 {width: 650px; }
+.col-xs-1 {width: 15px; }
+
+

@@ -5,12 +5,14 @@
   <title>Relatório Profiler</title>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
+  <link rel="stylesheet" href="<?php echo base_url() ?>/assets/css/bootstrap.min.css" type="text/css">
 
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
-  <script src="http://code.highcharts.com/highcharts.js"></script>
-  <script src="http://code.highcharts.com/highcharts-more.js"></script>
-  <script src="http://code.highcharts.com/4.0.4/modules/exporting.js"></script>
+  <script src="<?php echo base_url() ?>/assets/js/jquery.min.js"></script>  
+
+  <script src="<?php echo base_url() ?>/assets/js/highcharts.js"></script>
+  <script src="<?php echo base_url() ?>/assets/js/highcharts-more.js"></script>
+  <script src="<?php echo base_url() ?>/assets/js/exporting.js"></script>
+  
   <link href="https://fonts.googleapis.com/css?family=PT+Serif" rel="stylesheet">
   <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
@@ -62,6 +64,7 @@
     }
 
   </style>
+
 </head>
 <body>
   <div class="row">
