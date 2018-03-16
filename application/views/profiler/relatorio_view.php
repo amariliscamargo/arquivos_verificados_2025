@@ -16,6 +16,8 @@
 
   <style type="text/css">   
 
+    .container-b {width: 720px !important; margin: 40px !important;}
+
     * {
       font-family: 'PT Serif', serif !important;
       -webkit-font-smoothing: antialiased !important;
@@ -64,6 +66,7 @@
   </style>
 </head>
 <body>
+  <div class="container-b">
   <div class="row">
     <div class="col-xs-12">
       <div class="m-b-md">
@@ -256,6 +259,6 @@
 </div>
 <pagebreak>
 
-
+</div>
 </body>
 </html>

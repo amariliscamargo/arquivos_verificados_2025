@@ -162,26 +162,23 @@ class Profiler extends REST_Controller {
 		file_put_contents("./assets/images/temp/competencias.png", get_chart_image(get_chart_options("competencias", $coordenadas)));
 				
 		$this->load->library('mpdf60/mpdf');
-		$this->mpdf = new mPDF('',    // mode - default ''
-
-		 'A4',    // format - A4, for example, default ''
-
-		 0,     // font size - default 0
-
-		 '',    // default font family
-
-		 0,    // margin_left
-
-		 0,    // margin right
-
-		 0,     // margin top
-
-		 0,    // margin bottom
-
-		 0,     // margin header
-
-		 0,     // margin footer
-		 'P');  // L - landscape, P - portrait); 
+		
+		if($tipo_relatorio == 2){
+			$this->mpdf = new mPDF('','A4',0,'',0,0,0,0,0,0,'P');  
+		}
+		else{
+			$this->mpdf = new mPDF('',    // mode - default ''
+			 '',    // format - A4, for example, default ''
+			 0,     // font size - default 0
+			 '',    // default font family
+			 10,    // margin_left
+			 15,    // margin right
+			 15,     // margin top
+			 30,    // margin bottom
+			 10,     // margin header
+			 9,     // margin footer
+			 'P');
+		}
 		$this->mpdf->SetDisplayMode('fullpage');
 
 		// INSERE A CAPA
