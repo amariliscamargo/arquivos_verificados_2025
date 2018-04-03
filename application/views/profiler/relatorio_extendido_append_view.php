@@ -95,14 +95,14 @@
                 </h3>
             </div>
 
-            <div class="caixa-nascimento col-xs-3 ">
+            <!-- <div class="caixa-nascimento col-xs-3 ">
                 <h4 class="titulo-branco">
                     Nascimento
                 </h4>
                 <h3 class="info texto-branco">
                     15/12/1985
                 </h3>
-            </div>
+            </div> -->
             
         </div>
         <br>
