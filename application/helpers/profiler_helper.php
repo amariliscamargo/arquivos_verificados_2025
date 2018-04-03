@@ -3,7 +3,7 @@
 function test_result($dados)
 {
 	$dados['token'] = TOKEN_API_NATIVA;
-  	$dados['acao'] = "calculaResultadoFinal";
+  $dados['acao'] = "calculaResultadoFinal";
 
 	$url = "http://www.solides.co/system/webserviceprofiler2015.php";
 	

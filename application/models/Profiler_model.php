@@ -10,7 +10,11 @@ class Profiler_model extends CI_Model {
 
 	public function save_test($result, $tipo_relatorio, $dados, $idclifor, $user_id, $pdf){
 		// verificar se cliente não está cancelado na ASSINATURAS
-		$cliente = $this->solides_master_db->get_where("ASSINATURAS", array("idclifor" => $idclifor));
+		$cliente = $this->solides_master_db->query("
+			SELECT * from ASSINATURAS
+			WHERE IDCLIFOR = $idclifor
+			and DATA_CANCELAMENTO is null");
+		
 
 		if($cliente->num_rows() > 0){
 			$idpass = $this->solides_master_db->query("
