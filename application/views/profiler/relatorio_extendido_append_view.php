@@ -91,7 +91,7 @@
                     Sexo
                 </h4>
                 <h3 class="info texto-branco">
-                    Masculino
+                    <?php echo $sexo ?>
                 </h3>
             </div>
 

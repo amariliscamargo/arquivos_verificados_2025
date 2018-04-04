@@ -99,6 +99,7 @@ class Profiler_model extends CI_Model {
 							"pdf" => $pdf,
 							"idpass" => $idpass,
 							"tipo" => $tipo_relatorio,
+							"sexo" => isset($dados['sexo']) ? $dados['sexo'] : "",
 						)
 					);
 					$profiler_id = $this->db->insert_id();
@@ -219,6 +220,7 @@ class Profiler_model extends CI_Model {
 
 		$dados = json_decode($profiler['api_result'], 1);
 		$dados['data'] = $profiler['created_at'];
+		$dados['sexo'] = $profiler['sexo'];
 
 		if($profiler['blocked'] == 1){
 			$dados['perfil'] = "Bloqueado";
