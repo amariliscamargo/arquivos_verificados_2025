@@ -13,8 +13,8 @@ class Profiler_model extends CI_Model {
 		$cliente = $this->solides_master_db->query("
 			SELECT * from ASSINATURAS
 			WHERE IDCLIFOR = $idclifor
-			and DATA_CANCELAMENTO is null");
-		
+			and DATA_CANCELAMENTO is null
+		");		
 
 		if($cliente->num_rows() > 0){
 			$idpass = $this->solides_master_db->query("
@@ -129,7 +129,8 @@ class Profiler_model extends CI_Model {
 
 	public function desbloquear_teste($profiler_id, $user_id, $tipo_teste)
 	{
-		$qtde_creditos_debitados = ($tipo_teste == 2) ? 2 : 1;
+		// $qtde_creditos_debitados = ($tipo_teste == 2) ? 2 : 1;
+		$qtde_creditos_debitados = 1;
 		$log_tipo_id = ($tipo_teste == 1) ? 1 : 3;
 
 		$this->db->join("profilers p", "p.user_id = u.user_id");
