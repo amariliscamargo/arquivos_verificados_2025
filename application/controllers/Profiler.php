@@ -212,11 +212,11 @@ class Profiler extends REST_Controller {
 
 
 		// //escreve em arquivo
-		// $filename = APPPATH. "third_party/profilers/" .$this->token_data->user_id ."_".strtotime("now").".pdf";
-		// $this->mpdf->Output($filename, 'F');
-		// //return $filename;
+		$filename = APPPATH. "third_party/profilers/" .$this->token_data->user_id ."_".strtotime("now").".pdf";
+		$this->mpdf->Output($filename, 'F');
+		return $filename;
 
-		return $this->mpdf->Output("", "S");
+		//return $this->mpdf->Output("", "S");
 		
 		
 	}

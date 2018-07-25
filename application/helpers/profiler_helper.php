@@ -5,6 +5,10 @@ function test_result($dados)
 	$dados['token'] = TOKEN_API_NATIVA;
   $dados['acao'] = "calculaResultadoFinal";
 
+  if(! isset($dados['idioma'])){
+    $dados['idioma'] = "portugues";
+  }
+
 	$url = "http://www.solides.co/system/webserviceprofiler2015.php";
 	
 	$ch = curl_init();

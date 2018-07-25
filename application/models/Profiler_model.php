@@ -100,6 +100,7 @@ class Profiler_model extends CI_Model {
 							"idpass" => $idpass,
 							"tipo" => $tipo_relatorio,
 							"sexo" => isset($dados['sexo']) ? $dados['sexo'] : "",
+							"resultado_arquivo" => 1
 						)
 					);
 					$profiler_id = $this->db->insert_id();
@@ -119,7 +120,14 @@ class Profiler_model extends CI_Model {
 		$query = $this->db->get_where("profilers", array("profiler_id" => $profiler_id, "blocked" => 0, "user_id" => $user_id));
 
 		if($query->num_rows() > 0){
-			return base64_encode($query->row_array()['pdf']);			
+			if($query->row_array()['resultado_arquivo'] == 0){
+				return base64_encode($query->row_array()['pdf']);
+			}
+			else{
+				$pdf = file_get_contents($query->row_array()['pdf']);
+				return base64_encode($pdf);
+			}
+						
 		}
 		else{
 			return "Profiler Bloqueado ou Usuário não tem permissão para acessar.";
