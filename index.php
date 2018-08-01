@@ -1,4 +1,6 @@
 <?php
+
+echo "site em migracao";exit;
 date_default_timezone_set('America/Sao_Paulo');
 
 switch($_SERVER['HTTP_HOST']) {
