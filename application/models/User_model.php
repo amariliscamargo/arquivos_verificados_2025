@@ -7,8 +7,16 @@ class User_model extends CI_Model {
 		$this->load->database();
 	}
 
-	public function check_token($token){
+	public function check_token($token)
+	{
 		$exists = $this->db->get_where("users", array("token" => $token, "active" => 1));
+
+		return ($exists->num_rows() > 0);
+	}
+
+	public function has_resumo($user_id)
+	{
+		$exists = $this->db->get_where("users", array("user_id" => $user_id, "tem_resumo" => 1));
 
 		return ($exists->num_rows() > 0);
 	}

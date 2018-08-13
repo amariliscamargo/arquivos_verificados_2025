@@ -8,6 +8,7 @@ class Profiler extends REST_Controller {
 	{
 		parent::__construct();
 		$this->load->model('Profiler_model');
+		$this->load->model('User_model');
 		
 
 		$this->token_data = get_token_data();
@@ -33,22 +34,34 @@ class Profiler extends REST_Controller {
 			if((int)$this->post("devolver_resultado") == 1 &&
 				$this->Profiler_model->desbloquear_teste($profiler_id, $this->token_data->user_id, $tipo_relatorio) ){
 
-				$this->set_response([
+				$result = array(
 					'status'  => TRUE,
 					'message' => "Teste salvo com id $profiler_id.",
 					'profiler_id' => $profiler_id,
 					'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id),
 					'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
-				], REST_Controller::HTTP_OK);
+				);
+
+				if($this->User_model->has_resumo($this->token_data->user_id)){
+					$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+				}
+
+				$this->set_response($result, REST_Controller::HTTP_OK);
 				return TRUE;
 			}		
 			else{
-				$this->set_response([
+				$result = array(
 					'status'  => TRUE,
 					'message' => "Teste salvo com id $profiler_id. O teste encontra-se bloqueado. Desbloqueie o teste para ter acesso ao resultado.",
 					'profiler_id' => $profiler_id,
 					//'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id)
-				], REST_Controller::HTTP_OK);
+				);
+
+				if($this->User_model->has_resumo($this->token_data->user_id)){
+					$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+				}
+
+				$this->set_response($result, REST_Controller::HTTP_OK);
 				return TRUE;
 			}
 			
@@ -67,12 +80,19 @@ class Profiler extends REST_Controller {
 	public function index_get($profiler_id)
 	{
 		$dados_profiler = $this->Profiler_model->get_api_result($profiler_id);
-		$this->set_response([
+
+		$result = array(
 			'status'  => TRUE,
 			'message' => "Consulta realizada com sucesso",
 			'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
 			'perfil' => $dados_profiler['perfil'],
-		], REST_Controller::HTTP_OK);
+		);
+
+		if($this->User_model->has_resumo($this->token_data->user_id)){
+			$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+		}
+
+		$this->set_response($result, REST_Controller::HTTP_OK);
 		return TRUE;	
 	}
 
@@ -110,13 +130,20 @@ class Profiler extends REST_Controller {
 		if( $this->Profiler_model->desbloquear_teste( $this->post("profiler_id"), $this->token_data->user_id, $this->Profiler_model->get_tipo_profiler($this->post("profiler_id")) )) {
 
 			$dados_profiler = $this->Profiler_model->get_api_result($this->post("profiler_id"));
-			$this->set_response([
+
+			$result = array(
 				'status'  => TRUE,
 				'message' => "Teste desbloqueado.",
 				'profiler_id' => $this->post("profiler_id"),
 				'perfil' => $dados_profiler['perfil'],
 				'pdf' => $this->Profiler_model->get_pdf($this->post("profiler_id"), $this->token_data->user_id),
-			], REST_Controller::HTTP_OK);
+			);
+
+			if($this->User_model->has_resumo($this->token_data->user_id)){
+				$result['resumo'] = $this->Profiler_model->get_perfil_texto($this->post("profiler_id"))[0];
+			}
+		
+			$this->set_response($result, REST_Controller::HTTP_OK);
 			return TRUE;
 		}	
 
