@@ -33,7 +33,7 @@ $db['default'] = array(
 
 $db['producao'] = array(
 	'dsn'	=> '',
-	'hostname' => '181.224.154.74',
+	'hostname' => 'api.solides.com',
 	'username' => 'solides_api_user',
 	'password' => 'P0w3r@P1Pr0f1l3R$$$2017',
 	'database' => 'solides_api',
@@ -56,7 +56,7 @@ $db['producao'] = array(
 if(ENVIRONMENT == 'production') {
 	$db['solides_master_db'] = array(
 		'dsn'	=> '',
-		'hostname' => '181.224.154.74',
+		'hostname' => 'solides.adm.br',
 		'username' => 'aless608_crm',
 		'password' => 'N@vaSolides17',
 		'database' => 'aless608_crm',
