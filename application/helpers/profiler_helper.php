@@ -4,11 +4,25 @@ function test_result($dados)
 {
 	$dados['token'] = TOKEN_API_NATIVA;
   $dados['acao'] = "calculaResultadoFinal";
-  $dados['horainicio'] = date("H:i:s", strtotime($dados['horainicio']));
-  $dados['horafinal'] = date("H:i:s", strtotime($dados['horafinal']));
+
+  $start_date = new DateTime($dados['horainicio']);
+  $since_start = $start_date->diff(new DateTime($dados['horafinal']));
+  if($since_start->i >= 2 && $since_start->i <= 9){
+    $dados['horainicio'] = date("H:i:s", strtotime($dados['horainicio']));
+    $dados['horafinal'] = date("H:i:s", strtotime($dados['horafinal']));
+  }
+  else{
+    $dados['horainicio'] = date("H:i:s", strtotime($dados['horainicio']));
+    $dados['horafinal'] = date("H:i:s", strtotime($dados['horainicio']. " +5 minutes"));
+  }
+
+  //echo $dados['horainicio'] . " - " . $dados['horafinal']; exit;
 
   if(! isset($dados['idioma'])){
-    $dados['idioma'] = "portugues";
+    $dados['idioma'] = "Portugues";
+  }
+  elseif (strtolower($dados['idioma']) == "portugues" || strtolower($dados['idioma']) == "português") {
+    $dados['idioma'] = "Portugues";
   }
 
 	$url = "http://www.solides.co/system/webserviceprofiler2015.php";
