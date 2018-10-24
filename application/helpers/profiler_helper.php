@@ -4,6 +4,8 @@ function test_result($dados)
 {
 	$dados['token'] = TOKEN_API_NATIVA;
   $dados['acao'] = "calculaResultadoFinal";
+  $dados['horainicio'] = date("H:i:s", strtotime($dados['horainicio']));
+  $dados['horafinal'] = date("H:i:s", strtotime($dados['horafinal']));
 
   if(! isset($dados['idioma'])){
     $dados['idioma'] = "portugues";
