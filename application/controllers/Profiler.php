@@ -176,17 +176,21 @@ class Profiler extends REST_Controller {
 		$coordenadas[0] = array($dados['d1pi'], $dados['d2pi'], $dados['d3pi'], $dados['d4pi']);
 		$coordenadas[1] = array($dados['d5'], $dados['d6'], $dados['d7'], $dados['d8']);
 		$coordenadas[2] = array($dados['d9'], $dados['d10'], $dados['d11'], $dados['d12']);
-		file_put_contents("./assets/images/temp/perfil_isolado.png", get_chart_image(get_chart_options("perfil_isolado", $coordenadas)));
+		$dados['perfil_isolado_img'] = "perfil_isolado_".time().".png";
+		file_put_contents("./assets/images/temp/".$dados['perfil_isolado_img'], get_chart_image(get_chart_options("perfil_isolado", $coordenadas)));
 
 		$coordenadas[0] = array($dados['g1_d1'], $dados['g1_d2'], $dados['g1_d3'], $dados['g1_d4']);
 		$coordenadas[1] = array($dados['g1_d5'], $dados['g1_d6'], $dados['g1_d7'], $dados['g1_d8']);
-		file_put_contents("./assets/images/temp/estilo_lideranca.png", get_chart_image(get_chart_options("estilo_lideranca", $coordenadas)));
+		$dados['estilo_lideranca_img'] = "estilo_lideranca_".time().".png";
+		file_put_contents("./assets/images/temp/".$dados['estilo_lideranca_img'], get_chart_image(get_chart_options("estilo_lideranca", $coordenadas)));
 
 		$coordenadas[0] = array($dados['g3_d1'], $dados['g3_d2'], $dados['g3_d3'], $dados['g3_d4']);
-		file_put_contents("./assets/images/temp/lideranca_atual.png", get_chart_image(get_chart_options("lideranca_atual", $coordenadas)));
+		$dados['lideranca_atual_img'] = "lideranca_atual_".time().".png";
+		file_put_contents("./assets/images/temp/".$dados['lideranca_atual_img'], get_chart_image(get_chart_options("lideranca_atual", $coordenadas)));
 
 		$coordenadas[0] = array($dados['agressividade'], $dados['se_desenvolve_pelo_relacionamento'], $dados['facilidade_em_lidar_com_mudancas'], $dados['extroversao'], $dados['dominancia'], $dados['se_desenvolve_pelo_trabalho'], $dados['formalidade'], $dados['condescendencia'], $dados['concentracao'], $dados['aptidao_para_habilidades_tecnicas'], $dados['exatidao'], $dados['detalhismo'], $dados['hab_artistica'], $dados['paciencia'], $dados['empatia'], $dados['sociabilidade'], $dados['entusiasmo'], $dados['capacidade_de_sonhar'], $dados['automotivacao'], $dados['multi_tarefas'], $dados['independencia']);
-		file_put_contents("./assets/images/temp/competencias.png", get_chart_image(get_chart_options("competencias", $coordenadas)));
+		$dados['competencias_img'] = "competencias_".time().".png";
+		file_put_contents("./assets/images/temp/".$dados['competencias_img'], get_chart_image(get_chart_options("competencias", $coordenadas)));
 				
 		$this->load->library('mpdf60/mpdf');
 		
@@ -241,6 +245,13 @@ class Profiler extends REST_Controller {
 		// //escreve em arquivo
 		$filename = APPPATH. "third_party/profilers/" .$this->token_data->user_id ."_".strtotime("now").".pdf";
 		$this->mpdf->Output($filename, 'F');
+
+		//apaga imagens
+		unlink(FCPATH . "assets/images/temp/".$dados['perfil_isolado_img']);
+		unlink(FCPATH . "assets/images/temp/".$dados['estilo_lideranca_img']);
+		unlink(FCPATH . "assets/images/temp/".$dados['lideranca_atual_img']);
+		unlink(FCPATH . "assets/images/temp/".$dados['competencias_img']);
+
 		return $filename;
 
 		//return $this->mpdf->Output("", "S");

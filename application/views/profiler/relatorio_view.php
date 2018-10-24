@@ -193,20 +193,20 @@
   <div class="col-xs-12">
     <!-- <div class="col-xs-4 col-sm-4"> -->
     <center>
-          <img width="210" src="<?php echo base_url() ?>/assets/images/temp/perfil_isolado.png"/>
+          <img width="210" src="<?php echo base_url() ?>/assets/images/temp/<?php echo $perfil_isolado_img ?>"/>
         <!-- </div>            -->
      
         
 
     <!-- <div class="col-xs-4 col-sm-4"> -->
         
-          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/estilo_lideranca.png"/>
+          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/<?php echo $estilo_lideranca_img ?>"/>
         <!-- </div> -->
                       
 
     <!-- <div class="col-xs-4 col-sm-4"> -->
         
-          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/lideranca_atual.png"/>          
+          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/<?php echo $lideranca_atual_img ?>"/>          
         <!-- </div> -->
                       
     </center>
@@ -254,7 +254,7 @@
       
     <img width="600"  src="<?php echo base_url() ?>/assets/images/info_competencias.png"/>
     <div id="radarChart"></div>
-      <img src="<?php echo base_url() ?>/assets/images/temp/competencias.png"/> 
+      <img src="<?php echo base_url() ?>/assets/images/temp/<?php echo $competencias_img ?>"/> 
   </div>
 </div>
 <pagebreak>
