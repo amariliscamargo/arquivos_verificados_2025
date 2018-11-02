@@ -16,7 +16,7 @@ function test_result($dados)
     $dados['horafinal'] = date("H:i:s", strtotime($dados['horainicio']. " +5 minutes"));
   }
 
-  //echo $dados['horainicio'] . " - " . $dados['horafinal']; exit;
+
 
   if(! isset($dados['idioma'])){
     $dados['idioma'] = "Portugues";
