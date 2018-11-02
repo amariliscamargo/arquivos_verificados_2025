@@ -40,6 +40,7 @@ class Profiler extends REST_Controller {
 					'profiler_id' => $profiler_id,
 					'perfil' => $this->Profiler_model->get_perfil_geral($profiler_id),
 					'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
+					'payload' => array($this->Profiler_model->get_payload($profiler_id))
 				);
 
 				if($this->User_model->has_resumo($this->token_data->user_id)){
@@ -70,7 +71,8 @@ class Profiler extends REST_Controller {
 		$this->set_response([
 				'status'  => FALSE,
 				'message' => NULL,
-				'error' => "Falha ao tentar salvar profiler. Motivos: - servidor instável, tente novamente; - JSON com formato inválido; - Cliente não cadastrado no CRM Solides como assinante;"
+				'error' => "Falha ao tentar salvar profiler. Motivos: - servidor instável, tente novamente; - JSON com formato inválido; - Cliente não cadastrado no CRM Solides como assinante;",
+				'payload' => array($this->Profiler_model->get_payload($profiler_id))
 		], REST_Controller::HTTP_OK);
 	}
 
@@ -86,6 +88,7 @@ class Profiler extends REST_Controller {
 			'message' => "Consulta realizada com sucesso",
 			'pdf' => $this->Profiler_model->get_pdf($profiler_id, $this->token_data->user_id),
 			'perfil' => $dados_profiler['perfil'],
+			'payload' => array($this->Profiler_model->get_payload($profiler_id))
 		);
 
 		if($this->User_model->has_resumo($this->token_data->user_id)){
@@ -126,6 +129,7 @@ class Profiler extends REST_Controller {
 
 	public function unblock_post()
 	{
+		$profiler_id = $this->post("profiler_id");
 		
 		if( $this->Profiler_model->desbloquear_teste( $this->post("profiler_id"), $this->token_data->user_id, $this->Profiler_model->get_tipo_profiler($this->post("profiler_id")) )) {
 
@@ -137,6 +141,7 @@ class Profiler extends REST_Controller {
 				'profiler_id' => $this->post("profiler_id"),
 				'perfil' => $dados_profiler['perfil'],
 				'pdf' => $this->Profiler_model->get_pdf($this->post("profiler_id"), $this->token_data->user_id),
+				'payload' => array($this->Profiler_model->get_payload($profiler_id))
 			);
 
 			if($this->User_model->has_resumo($this->token_data->user_id)){
@@ -153,7 +158,8 @@ class Profiler extends REST_Controller {
 				'error' => "Falha ao tentar desbloquear um teste profiler. Possíveis motivos: 
 					- profiler_id incorreto;
 					- Seu usuário não tem permissão para executar essa ação;
-					- Teste já estava desbloqueado;"
+					- Teste já estava desbloqueado;",
+				'payload' => array($this->Profiler_model->get_payload($profiler_id))
 		], REST_Controller::HTTP_OK);
 
 	}
