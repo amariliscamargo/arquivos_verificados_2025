@@ -43,8 +43,14 @@ class Profiler extends REST_Controller {
 					'payload' => array($this->Profiler_model->get_payload($profiler_id))
 				);
 
+
+
 				if($this->User_model->has_resumo($this->token_data->user_id)){
 					$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+				}
+
+				if($this->User_model->has_bi($this->token_data->user_id)){
+					$result['bi'] = [ $this->Profiler_model->get_json_profiler($profiler_id) ];
 				}
 
 				$this->set_response($result, REST_Controller::HTTP_OK);
@@ -60,6 +66,10 @@ class Profiler extends REST_Controller {
 
 				if($this->User_model->has_resumo($this->token_data->user_id)){
 					$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+				}
+
+				if($this->User_model->has_bi($this->token_data->user_id)){
+					$result['bi'] = [ $this->Profiler_model->get_json_profiler($profiler_id) ];
 				}
 
 				$this->set_response($result, REST_Controller::HTTP_OK);
@@ -93,6 +103,10 @@ class Profiler extends REST_Controller {
 
 		if($this->User_model->has_resumo($this->token_data->user_id)){
 			$result['resumo'] = $this->Profiler_model->get_perfil_texto($profiler_id)[0];
+		}
+
+		if($this->User_model->has_bi($this->token_data->user_id)){
+			$result['bi'] = [ $this->Profiler_model->get_json_profiler($profiler_id) ];
 		}
 
 		$this->set_response($result, REST_Controller::HTTP_OK);
@@ -146,6 +160,10 @@ class Profiler extends REST_Controller {
 
 			if($this->User_model->has_resumo($this->token_data->user_id)){
 				$result['resumo'] = $this->Profiler_model->get_perfil_texto($this->post("profiler_id"))[0];
+			}
+
+			if($this->User_model->has_bi($this->token_data->user_id)){
+				$result['bi'] = [ $this->Profiler_model->get_json_profiler($this->post("profiler_id")) ];
 			}
 		
 			$this->set_response($result, REST_Controller::HTTP_OK);

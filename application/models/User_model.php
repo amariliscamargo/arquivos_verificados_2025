@@ -20,5 +20,12 @@ class User_model extends CI_Model {
 
 		return ($exists->num_rows() > 0);
 	}
+
+	public function has_bi($user_id)
+	{
+		$exists = $this->db->get_where("users", array("user_id" => $user_id, "tem_bi" => 1));
+
+		return ($exists->num_rows() > 0);
+	}
 	
 }
