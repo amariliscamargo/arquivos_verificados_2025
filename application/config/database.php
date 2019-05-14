@@ -59,7 +59,7 @@ if(ENVIRONMENT == 'production') {
 		'hostname' => 'solides.adm.br',
 		'username' => 'aless608_crm',
 		'password' => 'N@vaSolides17',
-		'database' => 'aless608_crm',
+		'database' => 'aless608_sg',
 		'dbdriver' => 'mysqli',
 		'dbprefix' => '',
 		'pconnect' => FALSE,
