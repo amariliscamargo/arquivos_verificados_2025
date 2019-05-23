@@ -6,7 +6,7 @@ function create_token($dados){
 	$CONSUMER_SECRET = JWT_KEY;
 	return $ci->jwt->encode(
 			array(					
-					"exp" => strtotime('+1 year'),
+					"exp" => strtotime('+5 year'),
 					"name" => $dados['name'],
 					"user_id" => $dados['id'],
 					"user_email" => $dados['email'],
