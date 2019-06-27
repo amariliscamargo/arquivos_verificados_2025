@@ -19,6 +19,7 @@ class Profiler extends REST_Controller {
 	{		
 		set_time_limit(0);
 		$request = $this->post();
+		$request['nome'] = str_replace("'", "`", $request['nome']);
 
 		$tipo_relatorio = $this->post("tipo_relatorio") ? $this->post("tipo_relatorio") : 1; //1- normal; 2- extendido
 
