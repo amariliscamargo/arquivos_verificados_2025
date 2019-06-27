@@ -221,11 +221,12 @@
   <div class="col-xs-12">
 
   <?php for($i = 0; $i <= 12; $i++):?>
-    <div class="prevent-break text-block">
-      <p class="title"><?php echo $tituloperfil[$i] ?></p>
-      <p><?php echo str_replace(array('Fulana','Fulano'), $primeironome, $textoperfil[$i]); ?></p>
-    </div>
-  <?php endfor; ?>
+    <?php if( strlen($textoperfil[$i]) > 5 ): ?>
+      <div class="prevent-break text-block">
+        <p class="title"><?php echo $tituloperfil[$i] ?></p>
+        <p><?php echo str_replace(array('Fulana','Fulano'), $primeironome, $textoperfil[$i]); ?></p>
+      </div>    
+  <?php endif; endfor; ?>
       
   </div>
 </div>

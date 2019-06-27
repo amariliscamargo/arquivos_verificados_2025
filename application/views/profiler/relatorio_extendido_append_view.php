@@ -746,9 +746,11 @@
             <div class="container">
                 <div class="texto-indices col-xs-9">                    
                     <?php for($i = 0; $i < count($textoperfil); $i++):?>                        
-                        <h3><?php echo $tituloperfil[$i] ?></h3>
-                        <p><?php echo str_replace(array('Fulana','Fulano'), $primeironome, $textoperfil[$i]); ?></p>                  
-                    <?php endfor; ?>
+                        <?php if( strlen($textoperfil[$i]) > 5 ): ?>
+                            <h3><?php echo $tituloperfil[$i] ?></h3>
+                            <p><?php echo str_replace(array('Fulana','Fulano'), $primeironome, $textoperfil[$i]); ?></p>
+                        }                  
+                    <?php endif; endfor; ?>
                 </div>
 
             </div>
