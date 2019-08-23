@@ -2,13 +2,13 @@
 date_default_timezone_set('America/Sao_Paulo');
 
 switch($_SERVER['HTTP_HOST']) {
-		case 'homol.profiler-api.com' :
-			$env = 'testing'; break;
-				
-		case 'api.solides.com':
-		case 'www.api.solides.com':
-			$env = 'production'; break;
-	}
+	case 'homol.profiler-api.com' :
+		$env = 'testing'; break;
+			
+	case 'api.solides.com':
+	case 'www.api.solides.com':
+		$env = 'production'; break;
+}
 
 	define('ENVIRONMENT', isset($env) ? $env : 'development');
 
@@ -43,6 +43,8 @@ switch (ENVIRONMENT)
 		{
 			error_reporting(E_ALL & ~E_NOTICE & ~E_STRICT & ~E_USER_NOTICE);
 		}
+		error_reporting(E_ALL ^ E_NOTICE);
+        ini_set('display_errors', 1);
 	break;
 
 	default:
