@@ -233,49 +233,83 @@ function get_chart_options($tipo_chart, $coordenadas)
                     }';
             break;
         
-        case 'competencias':
-			$options = '{
-                      "title": {
-                        "text": "COMPETÊNCIAS"
-                      },
-                      "legend": false,
-                      "xAxis": {
-                        "categories": ["Agressividade", "Desenv Relac", "Fac Mudancas", "Extroversao", "Dominancia", "Desenv Trabalho", "Formalidade", "Condescendencia", "Concentracao", "Perfil Tecnico", "Exatidao", "Detalhismo", "Perfil Artistica", "Paciencia", "Empatia", "Sociabilidade", "Entusiasmo", "Cap Sonhar", "Automotivacao", "Multitarefas", "Independencia"]
-                      },
-                      "yAxis": {
-                        "gridLineInterpolation": "polygon",
-                        "lineWidth": 1,
-                        "max": 100
-                      },
-                      exporting: { enabled: false },
-                      "tooltip": {
-                        "enabled": true
-                      },
-                      "credits": {
-                        "enabled": false
-                      },
-                      "plotOptions": {
-                        "areaspline": {}
-                      },
-                      "chart": {
-                        "polar": true,
-                        "type": "area",
-                        width: 700,
-        				height: 500
-                      },
-                      "subtitle": {
-                        "text": ""
-                      },
-                      "series": [{
-                        "lineColor": "#0000FF",
-                        "name": "Competências",
-                        "data": ['.implode(",", $coordenadas[0]).'],
-                        "pointPlacement": "on",
-                        "enableMouseTracking": false,
-                        "shadow": false,
-                        "animation": false
-                      }]
-                    }';
+    case 'competencias':
+			$options = "{
+
+        chart: {
+            polar: true,
+            type: 'area',
+            width: 700,
+            height: 500
+        },
+    
+        accessibility: {
+            description: 'Gráfico de competências'
+        },
+    
+        title: {
+            text: 'COMPETÊNCIAS'
+        },
+    
+        pane: {
+            size: '90%'
+        },
+    
+        xAxis: {
+            categories: [\"Agressividade\", \"Desenv Relac\", \"Fac Mudancas\", \"Extroversao\", \"Dominancia\", \"Desenv Trabalho\", \"Formalidade\", \"Condescendencia\", \"Concentracao\", \"Perfil Tecnico\", \"Exatidao\", \"Detalhismo\", \"Perfil Artistica\", \"Paciencia\", \"Empatia\", \"Sociabilidade\", \"Entusiasmo\", \"Cap Sonhar\", \"Automotivacao\", \"Multitarefas\", \"Independencia\"],
+            tickmarkPlacement: 'on',
+            lineWidth: 0,
+            labels:{
+              distance: 25,
+              'style': {
+                opacity: '1 !important',
+            display: 'block !important',
+                'font-size': '10px !important',
+              }
+            }
+        },
+    
+        yAxis: {
+            gridLineInterpolation: 'polygon',
+            lineWidth: 0,
+            min: 0
+        },
+        exporting: { enabled: false },
+          \"tooltip\": {
+          \"enabled\": true
+        },
+        credits: false,
+    
+        legend: false,
+    
+        series: [{
+            name: \"Competências\",
+            data: [".implode(",", $coordenadas[0])."],
+            pointPlacement: 'on',
+            lineColor: \"#0000FF\",
+            enableMouseTracking: false,
+            shadow: false,
+            animation: false
+        }],
+    
+        responsive: {
+            rules: [{
+                condition: {
+                    maxWidth: 600
+                },
+                chartOptions: {
+                    legend: {
+                        align: 'center',
+                        verticalAlign: 'bottom'
+                    },
+                    pane: {
+                        size: '90%'
+                    }
+                }
+            }]
+        }
+    
+    }";
 			break;		
 	}
 	return $options;
