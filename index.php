@@ -13,16 +13,7 @@ if (!function_exists('getallheaders')) {
     }
 }
 
-switch($_SERVER['HTTP_HOST']) {
-	case 'homol.profiler-api.com' :
-		$env = 'testing'; break;
-			
-	case 'api.solides.com':
-	case 'www.api.solides.com':
-		$env = 'production'; break;
-}
-
-	define('ENVIRONMENT', isset($env) ? $env : 'development');
+define('ENVIRONMENT', ($_ENV['PROFILERAPI_ENVIRONMENT']) ? $_ENV['PROFILERAPI_ENVIRONMENT'] : 'testing');
 
 /*
  *---------------------------------------------------------------
