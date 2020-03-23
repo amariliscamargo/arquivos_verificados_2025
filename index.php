@@ -1,6 +1,18 @@
 <?php
 date_default_timezone_set('America/Sao_Paulo');
 
+if (!function_exists('getallheaders')) {
+    function getallheaders() {
+        $headers = [];
+        foreach ($_SERVER as $name => $value) {
+            if (substr($name, 0, 5) == 'HTTP_') {
+                $headers[str_replace(' ', '-', ucwords(strtolower(str_replace('_', ' ', substr($name, 5)))))] = $value;
+            }
+        }
+        return $headers;
+    }
+}
+
 switch($_SERVER['HTTP_HOST']) {
 	case 'homol.profiler-api.com' :
 		$env = 'testing'; break;
