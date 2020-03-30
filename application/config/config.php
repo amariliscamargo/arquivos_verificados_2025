@@ -23,12 +23,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | a PHP script and you can easily do that on your own.
 |
 */
-if(ENVIRONMENT == 'production'){
-	$config['base_url'] = 'http://api.solides.com';
-}
-else{
-	$config['base_url'] = 'http://'. $_SERVER['SERVER_NAME'];
-}
+$config['base_url'] = (ENVIRONMENT == 'production') ? 'https://api.solides.com/' : 'http://'.$_SERVER['SERVER_NAME'].'/';
 
 /*
 |--------------------------------------------------------------------------
