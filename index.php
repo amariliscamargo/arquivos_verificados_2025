@@ -13,7 +13,7 @@ if (!function_exists('getallheaders')) {
     }
 }
 
-define('ENVIRONMENT', ($_ENV['PROFILERAPI_ENVIRONMENT']) ? $_ENV['PROFILERAPI_ENVIRONMENT'] : 'testing');
+define('ENVIRONMENT', (getenv('PROFILERAPI_ENVIRONMENT')) ? getenv('PROFILERAPI_ENVIRONMENT') : 'testing');
 
 /*
  *---------------------------------------------------------------
