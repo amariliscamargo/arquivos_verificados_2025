@@ -33,7 +33,7 @@ $db['default'] = array(
 
 $db['producao'] = array(
 	'dsn'	=> '',
-	'hostname' => 'solides.adm.br',
+	'hostname' => 'siteground-solides-db-instance-1.cmvxlxankqna.us-east-1.rds.amazonaws.com',
 	'username' => 'solides_profiler',
 	'password' => 'P0w3r@P1Pr0f1l3R$$$2017',
 	'database' => 'solides_api',
