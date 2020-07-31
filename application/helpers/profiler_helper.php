@@ -25,7 +25,7 @@ function test_result($dados)
     $dados['idioma'] = "Portugues";
   }
 
-	$url = "http://www.solides.co/system/webserviceprofiler2015.php";
+	$url = "https://www.solides.co/system/webserviceprofiler2015.php";
 	
 	$ch = curl_init();
 	curl_setopt($ch, CURLOPT_URL, $url); 
