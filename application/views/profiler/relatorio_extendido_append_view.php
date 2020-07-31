@@ -109,7 +109,8 @@
         <div class="perfil-profissional container">
             <div class="tempo-processamento col-xs-11">
                 <h5>
-                    PROCESSADO EM: <?php echo date("d/m/Y - H:i:h", strtotime($data)) ?>
+                    <?php if( is_null( $data ) ) $data = date('Y-m-d')?>
+                    PROCESSADO EM: <?=date( 'd/m/Y - H:i:h', strtotime( $data ) )?>
                 </h5>
             </div>
         </div>
