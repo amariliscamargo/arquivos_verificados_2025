@@ -56,9 +56,9 @@ $db['producao'] = array(
 if(ENVIRONMENT == 'production') {
 	$db['solides_master_db'] = array(
 		'dsn'	=> '',
-		'hostname' => 'solides.adm.br',
+		'hostname' => 'siteground-solides-db-instance-1.cmvxlxankqna.us-east-1.rds.amazonaws.com',
 		'username' => 'aless608_crm',
-		'password' => 'N@vaSolides17',
+		'password' => 'BS5T47A44djger7PpDcypp2w',
 		'database' => 'aless608_sg',
 		'dbdriver' => 'mysqli',
 		'dbprefix' => '',
