@@ -234,73 +234,73 @@ function get_chart_options($tipo_chart, $coordenadas)
             break;
         
     case 'competencias':
-			$options = "{
-        'chart': {
-            'polar': true,
-            'type': 'area',
-            'width': 700,
-            'height': 500
+			$options = '{
+        "chart": {
+            "polar": true,
+            "type": "area",
+            "width": 700,
+            "height": 500
         },
-        'accessibility': {
-            'description': 'Gráfico de competências'
+        "accessibility": {
+            "description": "Gráfico de competências"
         },
-        'title': {
-            'text': 'COMPETÊNCIAS'
+        "title": {
+            "text": "COMPETÊNCIAS"
         },
-        'pane': {
-            'size': '90%'
+        "pane": {
+            "size": "90%"
         },
-        'xAxis': {
-            'categories': [\"Agressividade\", \"Desenv Relac\", \"Fac Mudancas\", \"Extroversao\", \"Dominancia\", \"Desenv Trabalho\", \"Formalidade\", \"Condescendencia\", \"Concentracao\", \"Perfil Tecnico\", \"Exatidao\", \"Detalhismo\", \"Perfil Artistica\", \"Paciencia\", \"Empatia\", \"Sociabilidade\", \"Entusiasmo\", \"Cap Sonhar\", \"Automotivacao\", \"Multitarefas\", \"Independencia\"],
-            'tickmarkPlacement': 'on',
-            'lineWidth': 0,
-            'labels':{
-              'distance': 25,
-              'style': {
-                'opacity': '1 !important',
-                'display': 'block !important',
-                'font-size': '10px !important'
+        "xAxis": {
+            "categories": ["Agressividade", "Desenv Relac", "Fac Mudancas", "Extroversao", "Dominancia", "Desenv Trabalho", "Formalidade", "Condescendencia", "Concentracao", "Perfil Tecnico", "Exatidao", "Detalhismo", "Perfil Artistica", "Paciencia", "Empatia", "Sociabilidade", "Entusiasmo", "Cap Sonhar", "Automotivacao", "Multitarefas", "Independencia"],
+            "tickmarkPlacement": "on",
+            "lineWidth": 0,
+            "labels":{
+              "distance": 25,
+              "style": {
+                "opacity": "1 !important",
+                "display": "block !important",
+                "font-size": "10px !important"
               }
             }
         },
-        'yAxis': {
-            'gridLineInterpolation': 'polygon',
-            'lineWidth': 0,
-            'min': 0
+        "yAxis": {
+            "gridLineInterpolation": "polygon",
+            "lineWidth": 0,
+            "min": 0
         },
-        'exporting': { 'enabled': false },
-          \"tooltip\": {
-          \"enabled\": true
+        "exporting": { "enabled": false },
+          "tooltip": {
+          "enabled": true
         },
-        'credits': false,
-        'legend': false,
-        'series': [{
-            'name': \"Competências\",
-            'data': [".implode(",", $coordenadas[0])."],
-            'pointPlacement': 'on',
-            'lineColor': \"#0000FF\",
-            'enableMouseTracking': false,
-            'shadow': false,
-            'animation': false
+        "credits": false,
+        "legend": false,
+        "series": [{
+            "name": "Competências",
+            "data": ['.implode(",", $coordenadas[0]).'],
+            "pointPlacement": "on",
+            "lineColor": "#0000FF",
+            "enableMouseTracking": false,
+            "shadow": false,
+            "animation": false
         }],
-        'responsive': {
-            'rules': [{
-                'condition': {
-                    'maxWidth': 600
+        "responsive": {
+            "rules": [{
+                "condition": {
+                    "maxWidth": 600
                 },
-                'chartOptions': {
-                    'legend': {
-                        'align': 'center',
-                        'verticalAlign': 'bottom'
+                "chartOptions": {
+                    "legend": {
+                        "align": "center",
+                        "verticalAlign": "bottom"
                     },
-                    'pane': {
-                        'size': '90%'
+                    "pane": {
+                        "size": "90%"
                     }
                 }
             }]
         }
-    }";
-			break;		
+    }';
+			break;
 	}
 	return $options;
 }
