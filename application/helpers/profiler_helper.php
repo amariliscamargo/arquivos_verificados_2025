@@ -48,7 +48,7 @@ function get_chart_image($options)
 	$dados['type'] = "image/png";
 	$dados['options'] = $options;
 
-	$url = "http://export.highcharts.com";
+	$url = "https://export.highcharts.com";
 	
 	$ch = curl_init();
 	curl_setopt($ch, CURLOPT_URL, $url); 
