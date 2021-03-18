@@ -89,7 +89,7 @@ function get_chart_options($tipo_chart, $coordenadas)
                           "color": "#808080"
                         }]
                       },
-                      exporting: { enabled: false },
+                      "exporting": { "enabled": false },
                       "tooltip": {
                         "enabled": true
                       },
@@ -101,8 +101,8 @@ function get_chart_options($tipo_chart, $coordenadas)
                       },
                       "chart": {
                         "defaultSeriesType": "line",
-                        width: 200,
-        				height: 300
+                        "width": 200,
+        				"height": 300
                       },
                       "subtitle": {
                         "text": ""
@@ -150,7 +150,7 @@ function get_chart_options($tipo_chart, $coordenadas)
                           "color": "#808080"
                         }]
                       },
-                      exporting: { enabled: false },
+                      "exporting": { "enabled": false },
                       "tooltip": {
                         "enabled": true
                       },
@@ -162,8 +162,8 @@ function get_chart_options($tipo_chart, $coordenadas)
                       },
                       "chart": {
                         "defaultSeriesType": "line",
-                        width: 200,
-        				height: 300
+                        "width": 200,
+        				"height": 300
                       },
                       "subtitle": {
                         "text": ""
@@ -204,7 +204,7 @@ function get_chart_options($tipo_chart, $coordenadas)
                           "color": "#808080"
                         }]
                       },
-                      exporting: { enabled: false },
+                      "exporting": { "enabled": false },
                       "tooltip": {
                         "enabled": true
                       },
@@ -216,8 +216,8 @@ function get_chart_options($tipo_chart, $coordenadas)
                       },
                       "chart": {
                         "defaultSeriesType": "line",
-                        width: 200,
-        				height: 300
+                        "width": 200,
+        				"height": 300
                       },
                       "subtitle": {
                         "text": ""
@@ -235,80 +235,70 @@ function get_chart_options($tipo_chart, $coordenadas)
         
     case 'competencias':
 			$options = "{
-
-        chart: {
-            polar: true,
-            type: 'area',
-            width: 700,
-            height: 500
+        'chart': {
+            'polar': true,
+            'type': 'area',
+            'width': 700,
+            'height': 500
         },
-    
-        accessibility: {
-            description: 'Gráfico de competências'
+        'accessibility': {
+            'description': 'Gráfico de competências'
         },
-    
-        title: {
-            text: 'COMPETÊNCIAS'
+        'title': {
+            'text': 'COMPETÊNCIAS'
         },
-    
-        pane: {
-            size: '90%'
+        'pane': {
+            'size': '90%'
         },
-    
-        xAxis: {
-            categories: [\"Agressividade\", \"Desenv Relac\", \"Fac Mudancas\", \"Extroversao\", \"Dominancia\", \"Desenv Trabalho\", \"Formalidade\", \"Condescendencia\", \"Concentracao\", \"Perfil Tecnico\", \"Exatidao\", \"Detalhismo\", \"Perfil Artistica\", \"Paciencia\", \"Empatia\", \"Sociabilidade\", \"Entusiasmo\", \"Cap Sonhar\", \"Automotivacao\", \"Multitarefas\", \"Independencia\"],
-            tickmarkPlacement: 'on',
-            lineWidth: 0,
-            labels:{
-              distance: 25,
+        'xAxis': {
+            'categories': [\"Agressividade\", \"Desenv Relac\", \"Fac Mudancas\", \"Extroversao\", \"Dominancia\", \"Desenv Trabalho\", \"Formalidade\", \"Condescendencia\", \"Concentracao\", \"Perfil Tecnico\", \"Exatidao\", \"Detalhismo\", \"Perfil Artistica\", \"Paciencia\", \"Empatia\", \"Sociabilidade\", \"Entusiasmo\", \"Cap Sonhar\", \"Automotivacao\", \"Multitarefas\", \"Independencia\"],
+            'tickmarkPlacement': 'on',
+            'lineWidth': 0,
+            'labels':{
+              'distance': 25,
               'style': {
-                opacity: '1 !important',
-            display: 'block !important',
-                'font-size': '10px !important',
+                'opacity': '1 !important',
+                'display': 'block !important',
+                'font-size': '10px !important'
               }
             }
         },
-    
-        yAxis: {
-            gridLineInterpolation: 'polygon',
-            lineWidth: 0,
-            min: 0
+        'yAxis': {
+            'gridLineInterpolation': 'polygon',
+            'lineWidth': 0,
+            'min': 0
         },
-        exporting: { enabled: false },
+        'exporting': { 'enabled': false },
           \"tooltip\": {
           \"enabled\": true
         },
-        credits: false,
-    
-        legend: false,
-    
-        series: [{
-            name: \"Competências\",
-            data: [".implode(",", $coordenadas[0])."],
-            pointPlacement: 'on',
-            lineColor: \"#0000FF\",
-            enableMouseTracking: false,
-            shadow: false,
-            animation: false
+        'credits': false,
+        'legend': false,
+        'series': [{
+            'name': \"Competências\",
+            'data': [".implode(",", $coordenadas[0])."],
+            'pointPlacement': 'on',
+            'lineColor': \"#0000FF\",
+            'enableMouseTracking': false,
+            'shadow': false,
+            'animation': false
         }],
-    
-        responsive: {
-            rules: [{
-                condition: {
-                    maxWidth: 600
+        'responsive': {
+            'rules': [{
+                'condition': {
+                    'maxWidth': 600
                 },
-                chartOptions: {
-                    legend: {
-                        align: 'center',
-                        verticalAlign: 'bottom'
+                'chartOptions': {
+                    'legend': {
+                        'align': 'center',
+                        'verticalAlign': 'bottom'
                     },
-                    pane: {
-                        size: '90%'
+                    'pane': {
+                        'size': '90%'
                     }
                 }
             }]
         }
-    
     }";
 			break;		
 	}
