@@ -24,19 +24,4 @@ class Cron extends CI_Controller {
 		}
 	}
 
-	public function create_token_post()
-	{
-		$token = create_token(array(
-			"name" => $this->post("nome"),
-			"id" => $this->post("id"),
-			"email" => $this->post("email"),
-			"idclifor" => $this->post("idclifor")
-		));
-
-		$this->set_response([
-					'status'  => TRUE,
-					'message' => $token,
-			], REST_Controller::HTTP_OK);
-	}
-
 }

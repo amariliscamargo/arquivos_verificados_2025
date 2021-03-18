@@ -26,6 +26,7 @@ class SessionHook {
 		if( isset($this->header['Authorization'])  
 				&& $this->CI->router->fetch_method() != "docs"
 				&& $this->CI->router->fetch_method() != "teste"
+				&& $this->CI->router->fetch_method() != "create_token"
 				&& $this->CI->router->fetch_class() != "cron"){
 		
 			$token_header = explode(" ", $this->header['Authorization'])[1];
@@ -62,6 +63,7 @@ class SessionHook {
 		elseif (!isset($this->header['Authorization']) 
 				&& $this->CI->router->fetch_method() != "docs"
 				&& $this->CI->router->fetch_method() != "teste"
+				&& $this->CI->router->fetch_method() != "create_token"
 				&& $this->CI->router->fetch_class() != "cron"){
 			//header("HTTP/1.1 401 Unauthorized");
 			header('Content-Type: application/json; charset=UTF8');
