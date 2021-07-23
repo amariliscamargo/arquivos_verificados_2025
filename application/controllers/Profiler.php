@@ -25,6 +25,13 @@ class Profiler extends REST_Controller {
 
 		$result_test = test_result($request);		
 		$result_test['validacao_teste'] = utf8_decode($result_test['validacao_teste']);
+
+		for( $i = 0; $i < count( $result_test['textoperfil'] ); $i++ ){
+			$result_test['textoperfil'][$i] = utf8_decode( $result_test['textoperfil'][$i] );
+		}
+		for( $i = 0; $i < count( $result_test['tituloperfil'] ); $i++ ){
+			$result_test['tituloperfil'][$i] = utf8_decode( $result_test['tituloperfil'][$i] );
+		}
 		//verificar se marcou 5 opcoes de cada etapa
 
 		//salvar dados do resultado e logs
