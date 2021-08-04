@@ -898,7 +898,7 @@
 
     <!-- <div class="col-xs-4 col-sm-4"> -->
         
-          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/<?php echo $lideranca_atual_img ?>"/>          
+          <img width="210"  src="<?php echo base_url() ?>/assets/images/temp/<?php echo $lideranca_atual_img ?>"/>    
         <!-- </div> -->
                       
     </center>
@@ -921,7 +921,7 @@
       
       <img width="600"  src="<?php echo base_url() ?>/assets/images/info_talentos.png"/>
     
-      <?php echo img(array('src' => "http://www.solides.co/system/grafico.php?stroke=api_".strtotime("now")."&graph=5&dx=$dx&dy=$dy&dx2=$dx2&dy2=$dy2&title=area_talento", 'title' => "area_talento", 'style' => 'padding:5px;width:350px;', 'filename' => "api_".strtotime("now").".jpeg", 'usemap' => '#mapaprofissional', 'align'=>'center', 'id'=>'imagemprofissional')); ?>
+      <?php echo img(array('src' => "https://plugins.solides.adm.br/grafico.php?stroke=api_".strtotime("now")."&graph=5&dx=$dx&dy=$dy&dx2=$dx2&dy2=$dy2&title=area_talento", 'title' => "area_talento", 'style' => 'padding:5px;width:350px;', 'filename' => "api_".strtotime("now").".jpeg", 'usemap' => '#mapaprofissional', 'align'=>'center', 'id'=>'imagemprofissional')); ?>
   </div>
 </div>
 <pagebreak>
@@ -952,7 +952,7 @@
   <div class="col-xs-12 text-center">
   
 
-    <?php echo img(array('src' => "http://www.solides.co/system/grafico.php?graph=10&stroke=api_".strtotime("now")."&cerebro_esq=$cerebro_esq&cerebro_dir=$cerebro_dir&cerebro_fre=$cerebro_fre&cerebro_tra=$cerebro_tra&diag_sup_esq=$diag_sup_esq&diag_inf_esq=$diag_inf_esq&diag_inf_dir=$diag_inf_dir&diag_sup_dir=$diag_sup_dir&title=pref_cerebral", 'title' => "pref_cerebral", 'style' => 'padding:5px;width:500px;', 'filename' => "api_".strtotime("now").".jpeg", 'usemap' => '#mapaprofissional', 'align'=>'center', 'id'=>'imagemprofissional')); ?>
+    <?php echo img(array('src' => "https://plugins.solides.adm.br/grafico.php?graph=12&stroke=api_".strtotime("now")."&cerebro_esq=$cerebro_esq&cerebro_dir=$cerebro_dir&cerebro_fre=$cerebro_fre&cerebro_tra=$cerebro_tra&diag_sup_esq=$diag_sup_esq&diag_inf_esq=$diag_inf_esq&diag_inf_dir=$diag_inf_dir&diag_sup_dir=$diag_sup_dir&title=pref_cerebral", 'title' => "pref_cerebral", 'style' => 'padding:5px;width:500px;', 'filename' => "api_".strtotime("now").".jpeg", 'usemap' => '#mapaprofissional', 'align'=>'center', 'id'=>'imagemprofissional')); ?>
   </div>
   <div class="col-xs-12 text-block container-b" >
     <p>&nbsp;<br /></p>
