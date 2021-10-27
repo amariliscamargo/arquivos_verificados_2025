@@ -34,6 +34,8 @@ class Profiler extends REST_Controller {
 		}
 		//verificar se marcou 5 opcoes de cada etapa
 
+		$result_test['data'] = empty($result_test['data']) ? date('Y-m-d H:i') : $result_test['data'];
+
 		//salvar dados do resultado e logs
 		$profiler_id = $this->Profiler_model->save_test($result_test, $tipo_relatorio, $request, $this->token_data->idclifor, $this->token_data->user_id, self::pdf_result($result_test, $tipo_relatorio));
 
