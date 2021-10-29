@@ -1,6 +1,6 @@
 <?php
 
-function test_result($dados, $idclifor = false)
+function test_result($dados)
 {
 	$dados['token'] = TOKEN_API_NATIVA;
   $dados['acao'] = "calculaResultadoFinal";
@@ -40,11 +40,6 @@ function test_result($dados, $idclifor = false)
 
 	$data = json_decode($output, 1);
 	$data['curl_info'] = $info;
-
-  #LOG PRA ESTACIO
-  if($idclifor == '19615'){
-    file_put_contents(FCPATH . "logs/log_estacio", "Date: " . date("d/m/Y H:i:s") . " | request: " . print_r($dados, true) . " | response: " . print_r($data, true) . "\n=====>\n\n", FILE_APPEND);
-  }
 
 	return $data;
 }

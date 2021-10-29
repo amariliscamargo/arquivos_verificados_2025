@@ -23,7 +23,7 @@ class Profiler extends REST_Controller {
 
 		$tipo_relatorio = $this->post("tipo_relatorio") ? $this->post("tipo_relatorio") : 1; //1- normal; 2- extendido
 
-		$result_test = test_result($request, $this->token_data->idclifor);		
+		$result_test = test_result($request);
 		$result_test['validacao_teste'] = utf8_decode($result_test['validacao_teste']);
 
 		for( $i = 0; $i < count( $result_test['textoperfil'] ); $i++ ){
