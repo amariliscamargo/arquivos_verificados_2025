@@ -1,0 +1,25 @@
+default:
+  image: docker:latest
+  services:
+    - docker:dind
+  before_script:
+    - apk add --upgrade py3-pip bash openssh-client
+  tags:
+    - aws-linux
+
+stages:
+  - deploy
+
+deploy to prod:
+  stage: deploy
+  script:
+    - mkdir -p ~/.ssh
+    - echo -e "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - '[[ -f /.dockerenv ]] && echo -e "Host *\n\tStrictHostKeyChecking no\n\n" > ~/.ssh/config'
+    - bash .gitlab-deploy.sh
+  environment:
+    name: producao
+    url: api.solides.com
+  only:
+    - master
