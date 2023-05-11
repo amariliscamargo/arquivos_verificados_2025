@@ -58,7 +58,7 @@ if(ENVIRONMENT == 'production') {
 		'dsn'	=> '',
 		'hostname' => 'siteground-solides-db-instance-1.cmvxlxankqna.us-east-1.rds.amazonaws.com',
 		'username' => 'aless608_crm',
-		'password' => 'BS5T47A44djger7PpDcypp2w',
+		'password' => 'Pa7CA[Z3qngp.>S0',
 		'database' => 'aless608_sg',
 		'dbdriver' => 'mysqli',
 		'dbprefix' => '',
