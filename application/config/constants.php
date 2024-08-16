@@ -87,7 +87,7 @@ defined('EXIT__AUTO_MAX')      OR define('EXIT__AUTO_MAX', 125); // highest auto
 
 
 define('JWT_KEY', 'Pr0F1ler2-@P12017');
-define('TOKEN_API_NATIVA', 'nfjkdnunUHlNSDKiniuddknatRRkkUGvjk-api');
+define('TOKEN_API_NATIVA', 'PROFILER_CRM-2024-Un4i8v!IHe@in390skneodbUk_&K3@!#');
 
 
 
