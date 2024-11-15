@@ -57,6 +57,11 @@ function get_chart_image($options)
 	curl_setopt($ch, CURLOPT_POST, 1);
 	curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "POST");
 	curl_setopt($ch, CURLOPT_POSTFIELDS, $dados);
+  curl_setopt($ch, CURLOPT_HTTPHEADER, [
+    'Accept' => 'application/json',
+    'User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+    'Referer' => 'https://api.solides.com/'
+  ]);
 
 	$output = curl_exec($ch);
 	//$info = curl_getinfo($ch);
