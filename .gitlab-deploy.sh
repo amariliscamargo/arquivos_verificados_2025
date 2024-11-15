@@ -10,5 +10,5 @@ array=(${string//,/ })
 for i in "${!array[@]}"; do
   echo "Deploying information to EC2 and Gitlab"
   echo "Deploy project on server ${array[i]}"
-  ssh solides@${array[i]} "cd $DIRECTORY && git pull"
+  rsync -vr ./ ubuntu@$DEPLOY_SERVER:$DIRECTORY
 done

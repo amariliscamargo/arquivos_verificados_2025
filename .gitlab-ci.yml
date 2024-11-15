@@ -3,7 +3,7 @@ default:
   services:
     - docker:dind
   before_script:
-    - apk add --upgrade py3-pip bash openssh-client
+    - apk add --upgrade py3-pip bash openssh-client rsync
   tags:
     - aws-linux
 
