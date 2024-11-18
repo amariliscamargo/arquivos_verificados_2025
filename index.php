@@ -13,7 +13,27 @@ if (!function_exists('getallheaders')) {
     }
 }
 
-define('ENVIRONMENT', (getenv('PROFILERAPI_ENVIRONMENT')) ? getenv('PROFILERAPI_ENVIRONMENT') : 'testing');
+if (isset($_SERVER['HTTP_HOST'])) {
+	switch($_SERVER['HTTP_HOST']) {		
+		case 'api.solides.com':
+		case 'www.api.solides.com':
+				$env = 'production';
+			break;
+
+		case 'homol.api.solides.com':
+		case 'www.homol.api.solides.com':
+				$env = 'testing';
+			break;
+
+		default:
+				$env = 'development';
+			break;
+	}
+} else {
+	$env = 'production'; #CRONJOBS
+}
+
+define('ENVIRONMENT', $env);
 
 /*
  *---------------------------------------------------------------
