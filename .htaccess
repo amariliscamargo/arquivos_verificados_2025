@@ -17,3 +17,10 @@
 
   ErrorDocument 404 /index.php
 </IfModule>
+
+Options -Indexes
+
+RewriteRule (.*\.gz)$ - [R=404,L]
+RewriteRule (.*\.zip)$ - [R=404,L]
+RewriteRule (.*\.tgz)$ - [R=404,L]
+RewriteRule (.*\.ini)$ - [R=404,L]
